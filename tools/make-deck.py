@@ -297,21 +297,29 @@ def main():
 
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):
-        if f.endswith(".png"):
+        if f.endswith(".png") or f.endswith(".jpg"):
             os.remove(os.path.join(OUT, f))
 
+    names = []
     for i, s in enumerate(slides, 1):
-        fn = RENDER.get(s.get("layout", "bullets"), s_bullets)
+        lay = s.get("layout", "bullets")
+        fn = RENDER.get(lay, s_bullets)
         if s.get("image") and not os.path.isabs(s["image"]):
             s["image"] = os.path.join(base, s["image"])
         img = fn(th, s, i, total, title)
-        img.save(os.path.join(OUT, "%d.png" % i), optimize=True)
-        print("  %02d %s" % (i, s.get("layout", "bullets")))
+        if lay in ("image", "split"):
+            name = "%d.jpg" % i
+            img.save(os.path.join(OUT, name), quality=90, optimize=True, progressive=True)
+        else:
+            name = "%d.png" % i
+            img.save(os.path.join(OUT, name), optimize=True)
+        names.append("slides/" + name)
+        print("  %02d %-8s %s" % (i, lay, name))
 
     manifest = {
         "title": title, "total": total, "width": W, "height": H,
         "version": "deck-%d" % total,
-        "slides": ["slides/%d.png" % n for n in range(1, total + 1)],
+        "slides": names,
     }
     with open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8") as fh:
         json.dump(manifest, fh, ensure_ascii=False, indent=2)

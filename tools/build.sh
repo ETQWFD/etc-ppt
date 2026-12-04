@@ -41,12 +41,12 @@ rm -f "$ROOT"/slides/*.png "$ROOT"/slides/*.jpg "$ROOT/slides/manifest.json"
 i=0
 for f in $(ls "$TMP/png"/*.png | sort -V); do
   i=$((i + 1))
-  # 去掉元数据 + 削掉渲染时多出的 1px 边缘（LibreOffice 偶发白边）
-  convert "$f" -shave 0x1 -strip -define png:compression-level=9 "$ROOT/slides/$i.png"
+  # 削掉渲染时多出的 1px 边缘（LibreOffice 偶发白边），q90 输出（体积小一半以上，加载更快）
+  convert "$f" -shave 0x1 -strip -quality 90 -interlace JPEG "$ROOT/slides/$i.jpg"
 done
 
 # 实际尺寸
-read -r W H < <(python3 - "$ROOT/slides/1.png" <<'PY'
+read -r W H < <(python3 - "$ROOT/slides/1.jpg" <<'PY'
 import sys
 from PIL import Image
 im = Image.open(sys.argv[1])
@@ -67,7 +67,7 @@ data = {
     "height": int(h),
     "version": version,
     "generatedAt": version,
-    "slides": ["slides/%d.png" % n for n in range(1, int(total) + 1)],
+    "slides": ["slides/%d.jpg" % n for n in range(1, int(total) + 1)],
 }
 with open(path, "w", encoding="utf-8") as f:
     json.dump(data, f, ensure_ascii=False, indent=2)

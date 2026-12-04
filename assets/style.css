@@ -56,7 +56,9 @@ body.ov-open .brand{opacity:0;pointer-events:none}
   width:100%;height:100%;
   object-fit:contain;
   opacity:0;
-  transition:opacity .24s var(--ease);
+  transform:translateX(0);
+  transition:opacity .26s var(--ease),transform .26s var(--ease);
+  will-change:opacity,transform;
   user-select:none;-webkit-user-drag:none;
   pointer-events:none;
 }
@@ -334,3 +336,14 @@ body.pen-mode .brand{opacity:.25}
   to{opacity:1;transform:translateX(-50%) translateY(0)}
 }
 .rotate-tip[hidden]{display:none}
+
+/* 诊断面板（?debug=1） */
+.dbg{
+  position:fixed;left:10px;bottom:10px;z-index:200;
+  padding:10px 12px;border-radius:10px;
+  background:rgba(0,0,0,.78);border:1px solid rgba(255,255,255,.16);
+  font:11px/1.6 ui-monospace,Menlo,Consolas,monospace;
+  color:#9fe0a8;white-space:pre;max-width:80vw;
+  pointer-events:none;
+}
+.dbg[hidden]{display:none}

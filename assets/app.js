@@ -67,62 +67,116 @@
     toastTimer = setTimeout(function () { els.toast.classList.remove('show'); }, ms || 1600);
   }
 
-  /* ---------------- 显示幻灯片 ---------------- */
-  function paint(i, instant) {
-    var src = state.slides[i];
-    if (!src) return;
-    var my = ++seq;
+  /* ---------------- 显示幻灯片 ----------------
+     队列式渲染：翻页立即生效（页码、进度条马上变），
+     图片就绪后再做淡入；连点不会丢页，也不会被上一次加载卡住。
+  ------------------------------------------------------ */
+  var shown = -1;
+  var wanted = 0;
+  var busy = false;
 
+  function fadeTo(src, i, instant, dir) {
+    if (i === shown) return;
+
+    if (shown < 0 || instant) {
+      front.style.transition = 'none';
+      front.style.transform = 'translateX(0)';
+      front.src = src;
+      front.classList.add('show');
+      back.classList.remove('show');
+      void front.offsetWidth;
+      front.style.transition = '';
+      shown = i;
+      return;
+    }
+
+    dir = dir || 1;
+    var shift = 2.2;
+
+    // 新页从翻页方向的另一侧轻轻推进来
+    back.style.transition = 'none';
+    back.style.transform = 'translateX(' + (dir > 0 ? shift : -shift) + '%)';
+    back.src = src;
+    back.classList.add('show');
+    void back.offsetWidth;
+
+    back.style.transition = '';
+    front.style.transition = '';
+    back.style.transform = 'translateX(0)';
+    front.style.transform = 'translateX(' + (dir > 0 ? -shift * 0.6 : shift * 0.6) + '%)';
+    front.classList.remove('show');
+
+    var t = front; front = back; back = t;
+    shown = i;
+
+    setTimeout(function () {
+      if (t !== front) { t.style.transition = 'none'; t.style.transform = 'translateX(0)'; }
+    }, 320);
+  }
+
+  function onShown(i) {
+    if (window.ETC_INK) window.ETC_INK.onSlide(i);
+    try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+
+  function pump() {
+    if (busy) return;
+    if (wanted === shown) return;
+    var target = wanted;
+    var src = state.slides[target];
+    if (!src) return;
+
+    busy = true;
+    var my = ++seq;
     var img = new Image();
     img.decoding = 'async';
     img.onload = function () {
-      if (my !== seq) return;             // 已被更新的翻页取代
-      if (instant) {
-        front.src = src;
-        front.classList.add('show');
-      } else {
-        back.src = src;
-        // 触发一次重排，保证过渡生效
-        void back.offsetWidth;
-        back.classList.add('show');
-        front.classList.remove('show');
-        var t = front; front = back; back = t;
+      busy = false;
+      if (my === seq) {
+        fadeTo(src, target, false, target >= shown ? 1 : -1);
+        onShown(target);
       }
-      state.index = i;
-      updateUI();
-      if (window.ETC_INK) window.ETC_INK.onSlide(i);
-      try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+      if (wanted !== shown) pump();
     };
     img.onerror = function () {
-      if (my !== seq) return;
-      state.index = i;
-      updateUI();
+      busy = false;
+      if (my === seq) toast('第 ' + (target + 1) + ' 页加载失败');
+      if (wanted !== shown) pump();
     };
     img.src = src;
-
-    // 预取相邻页
-    preload(i + 1);
-    preload(i - 1);
   }
 
-  var preloading = {};
+  var preloaded = {};
   function preload(i) {
-    if (i < 0 || i >= state.total || preloading[i]) return;
-    preloading[i] = true;
+    if (i < 0 || i >= state.total || preloaded[i]) return;
+    preloaded[i] = true;
     var im = new Image();
     im.src = state.slides[i];
   }
 
   function go(i, instant) {
     i = clamp(i);
-    if (i === state.index && state.ready) {
-      updateUI();
+    wanted = i;
+    state.index = i;
+    updateUI();
+
+    preload(i + 1);
+    preload(i - 1);
+
+    if (instant) {
+      var src = state.slides[i];
+      if (!src) return;
+      ++seq;
+      fadeTo(src, i, true);
+      busy = false;
+      onShown(i);
       return;
     }
-    paint(i, instant);
+    pump();
   }
-  function next() { if (state.index < state.total - 1) go(state.index + 1); }
-  function prev() { if (state.index > 0) go(state.index - 1); }
+
+  function next() { go(state.index + 1); }
+  function prev() { go(state.index - 1); }
 
   /* ---------------- 界面状态 ---------------- */
   function updateUI() {
@@ -294,9 +348,9 @@
       return;
     }
     if (Math.abs(dx) > 10 || Math.abs(dy) > 10 || dt > 700) return;
-    // 点击：左半边上一页，右半边下一页
+    // 与桌面版 PPT 一致：点一下＝下一页；只有最左侧窄带是回退
     var w = window.innerWidth;
-    if (e.clientX > w * 0.5) next(); else prev();
+    if (e.clientX < w * 0.12) prev(); else next();
     bump();
   });
 
@@ -369,6 +423,35 @@
     toast('by etc|高俊 · 只读演示播放器', 2000);
   });
 
+  /* ---------------- 诊断（?debug=1） ---------------- */
+  var dbgEl = null, lastErr = '';
+  function dbg(text) {
+    if (!dbgEl) return;
+    dbgEl.textContent = text;
+  }
+  function initDebug() {
+    if (!/[?&]debug=1/.test(location.search)) return;
+    dbgEl = document.createElement('div');
+    dbgEl.className = 'dbg';
+    document.body.appendChild(dbgEl);
+    setInterval(function () {
+      dbg(
+        'deck  : ' + state.title + ' (' + state.total + ' 页)\n' +
+        'now   : ' + (state.index + 1) + ' / ' + state.total + '  shown:' + (shown + 1) + '\n' +
+        'ready : ' + state.ready + '  busy:' + busy + '\n' +
+        'loaded: ' + state.loaded + ' / ' + state.total + '\n' +
+        'err   : ' + (lastErr || '-') + '\n' +
+        'ua    : ' + navigator.userAgent.slice(0, 46)
+      );
+    }, 500);
+  }
+  window.addEventListener('error', function (e) {
+    lastErr = (e.message || 'error') + ' @' + (e.lineno || '?');
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    lastErr = 'promise: ' + ((e.reason && e.reason.message) || e.reason);
+  });
+
   /* ---------------- 初始化 ---------------- */
   function fail(msg) {
     els.loading.classList.add('hide');
@@ -434,6 +517,8 @@
           front.src = state.slides[0];
           front.classList.add('show');
           state.index = 0;
+          shown = 0;
+          wanted = 0;
           state.ready = true;
           updateUI();
           els.loadBar.style.width = (100 / state.total) + '%';
@@ -481,6 +566,8 @@
     var h = parseInt((location.hash || '').replace('#', ''), 10);
     if (h > 0 && h <= state.total && h - 1 !== state.index) go(h - 1);
   });
+
+  initDebug();
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
