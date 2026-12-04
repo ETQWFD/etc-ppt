@@ -1,0 +1,13 @@
+{
+  "title": "etc",
+  "total": 3,
+  "width": 1920,
+  "height": 1080,
+  "version": "placeholder",
+  "generatedAt": "placeholder",
+  "slides": [
+    "slides/1.png",
+    "slides/2.png",
+    "slides/3.png"
+  ]
+}
