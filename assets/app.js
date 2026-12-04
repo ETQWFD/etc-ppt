@@ -186,6 +186,7 @@
     if (!state.ovBuilt) buildOverview();
     state.ovOpen = true;
     els.overview.hidden = false;
+    document.body.classList.add('ov-open');
     hideControls();
     document.body.classList.add('ui-idle');
     markOverviewActive();
@@ -195,6 +196,7 @@
   function closeOverview() {
     state.ovOpen = false;
     els.overview.hidden = true;
+    document.body.classList.remove('ov-open');
     document.body.classList.remove('ui-idle');
     showControls();
   }
@@ -301,7 +303,12 @@
   /* ---------------- 键盘 ---------------- */
   document.addEventListener('keydown', function (e) {
     var k = e.key;
-    if (state.ovOpen && (k === 'Escape' || k === 'o' || k === 'O')) { closeOverview(); e.preventDefault(); return; }
+    if (state.ovOpen) {
+      if (k === 'Escape' || k === 'o' || k === 'O') { closeOverview(); e.preventDefault(); return; }
+      if (['ArrowRight','ArrowLeft','ArrowDown','ArrowUp',' ','PageDown','PageUp','Enter','Home','End'].indexOf(k) > -1) {
+        e.preventDefault(); return;
+      }
+    }
 
     switch (k) {
       case 'ArrowRight': case 'ArrowDown': case ' ': case 'Spacebar':

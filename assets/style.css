@@ -41,6 +41,7 @@ body.ui-idle{cursor:none}
 .brand .bar{margin:0 5px;color:rgba(255,255,255,.30)}
 .brand:hover{color:rgba(255,255,255,.92)}
 body.ui-idle .brand{opacity:.28}
+body.ov-open .brand{opacity:0;pointer-events:none}
 
 /* ---------- 舞台 ---------- */
 .stage{
