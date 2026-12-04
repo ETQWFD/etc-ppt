@@ -33,6 +33,7 @@
     overview: $('#overview'),
     ovGrid: $('#ovGrid'),
     btnOvClose: $('#btnOvClose'),
+    busy: $('#busy'),
     toast: $('#toast')
   };
 
@@ -119,6 +120,16 @@
     try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
   }
 
+  var busyTimer = null;
+  function showBusy() {
+    clearTimeout(busyTimer);
+    busyTimer = setTimeout(function () { if (els.busy) els.busy.classList.add('on'); }, 140);
+  }
+  function hideBusy() {
+    clearTimeout(busyTimer);
+    if (els.busy) els.busy.classList.remove('on');
+  }
+
   function pump() {
     if (busy) return;
     if (wanted === shown) return;
@@ -127,11 +138,13 @@
     if (!src) return;
 
     busy = true;
+    showBusy();
     var my = ++seq;
     var img = new Image();
     img.decoding = 'async';
     img.onload = function () {
       busy = false;
+      hideBusy();
       if (my === seq) {
         fadeTo(src, target, false, target >= shown ? 1 : -1);
         onShown(target);
@@ -140,6 +153,7 @@
     };
     img.onerror = function () {
       busy = false;
+      hideBusy();
       if (my === seq) toast('第 ' + (target + 1) + ' 页加载失败');
       if (wanted !== shown) pump();
     };
@@ -169,6 +183,7 @@
       ++seq;
       fadeTo(src, i, true);
       busy = false;
+      hideBusy();
       onShown(i);
       return;
     }
@@ -572,6 +587,7 @@
           updateUI();
           els.loadBar.style.width = (100 / state.total) + '%';
           els.loading.classList.add('hide');
+          setTimeout(function () { els.loading.style.display = 'none'; }, 600);
           warmUp();
         }).catch(function () {
           fail('首页幻灯片加载超时：网络不稳或 github.io 访问受限，点下方按钮重试。');

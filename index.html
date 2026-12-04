@@ -7,7 +7,7 @@
 <meta name="description" content="网页版 PPT 播放器 — by etc|高俊">
 <title>etc · 演示播放</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090b'/%3E%3Ctext x='32' y='43' font-size='28' font-family='monospace' fill='%23fff' text-anchor='middle'%3Eet%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body>
 
@@ -80,6 +80,8 @@
 <canvas id="ink" aria-hidden="true"></canvas>
 
 <!-- 画笔工具条 -->
+<div class="busy" id="busy" aria-hidden="true"><i></i>载入中</div>
+
 <div class="penbar" id="penBar" hidden>
   <div class="pen-colors" id="penColors">
     <button class="swatch" data-color="#ff3b30" style="--c:#ff3b30" title="红色" aria-label="红色"></button>
@@ -118,7 +120,7 @@
 <!-- 提示 -->
 <div class="toast" id="toast"></div>
 
-<script src="assets/ink.js?v=5"></script>
-<script src="assets/app.js?v=5"></script>
+<script src="assets/ink.js?v=6"></script>
+<script src="assets/app.js?v=6"></script>
 </body>
 </html>
