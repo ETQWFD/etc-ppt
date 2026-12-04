@@ -257,8 +257,6 @@
     try { dismissed = sessionStorage.getItem('etc-rotate-tip') === '1'; } catch (e) {}
     if (portrait && !dismissed) {
       tip.hidden = false;
-      clearTimeout(checkOrientation._t);
-      checkOrientation._t = setTimeout(function () { tip.hidden = true; }, 7000);
     } else {
       tip.hidden = true;
     }
@@ -470,6 +468,8 @@
     rotateTip.addEventListener('click', function () {
       rotateTip.hidden = true;
       try { sessionStorage.setItem('etc-rotate-tip', '1'); } catch (e) {}
+      if (!isFull()) toggleFull();
+      setTimeout(lockLandscape, 260);
     });
   }
   window.addEventListener('resize', checkOrientation);
