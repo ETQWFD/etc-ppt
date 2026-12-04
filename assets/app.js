@@ -453,15 +453,56 @@
   });
 
   /* ---------------- 初始化 ---------------- */
+  // 带重试的图片加载：国内访问 github.io 偶发超时，重试两次再放弃
+  function loadImage(url, tries) {
+    tries = tries == null ? 2 : tries;
+    return new Promise(function (resolve, reject) {
+      var im = new Image();
+      var done = false;
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        retry(new Error('timeout'));
+      }, 12000);
+      function retry(err) {
+        clearTimeout(timer);
+        if (tries > 0) {
+          setTimeout(function () {
+            loadImage(url, tries - 1).then(resolve, reject);
+          }, 400);
+        } else {
+          reject(err);
+        }
+      }
+      im.onload = function () {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        resolve(url);
+      };
+      im.onerror = function () { if (!done) { done = true; retry(new Error('load error')); } };
+      im.src = url;
+    });
+  }
+
   function fail(msg) {
     els.loading.classList.add('hide');
     els.splash.classList.add('hide');
     els.empty.hidden = false;
     if (msg) els.empty.querySelector('.empty-desc').textContent = msg;
+    var d = els.empty.querySelector('.empty-desc');
+    if (d && !d.querySelector('.retry')) {
+      var b = document.createElement('button');
+      b.className = 'retry';
+      b.textContent = '重新加载';
+      b.onclick = function () { location.reload(); };
+      d.appendChild(document.createElement('br'));
+      d.appendChild(b);
+    }
   }
 
   function warmUp() {
-    // 后台逐张预取，避免首次翻页等待
+    // 后台逐张预取，避免首次翻页等待；失败不影响播放
     var i = 0;
     var concurrency = 3;
     var running = 0;
@@ -472,16 +513,25 @@
         (function (idx) {
           running++;
           var im = new Image();
-          im.onload = im.onerror = function () {
+          var settled = false;
+
+          function finish(ok) {
+            if (settled) return;
+            settled = true;
             running--;
-            state.loaded = Math.max(state.loaded, idx + 1);
-            els.loadText.textContent = '正在预载幻灯片 ' + state.loaded + ' / ' + total;
-            els.loadBar.style.width = Math.min(100, (state.loaded / total) * 100) + '%';
-            if (state.loaded >= total) {
-              els.loadText.textContent = '准备就绪';
+            if (ok) {
+              state.loaded = Math.max(state.loaded, idx + 1);
+              els.loadText.textContent = '正在预载幻灯片 ' + state.loaded + ' / ' + total;
+              els.loadBar.style.width = Math.min(100, (state.loaded / total) * 100) + '%';
+              if (state.loaded >= total) els.loadText.textContent = '准备就绪';
+            } else {
+              lastErr = 'preload fail #' + (idx + 1);
             }
             pump();
-          };
+          }
+
+          im.onload = function () { finish(true); };
+          im.onerror = function () { finish(false); };
           im.src = state.slides[idx];
         })(i);
         i++;
@@ -511,9 +561,8 @@
         els.total.textContent = state.total;
         if (window.ETC_INK && window.ETC_INK.setKey) window.ETC_INK.setKey(m.version || '1');
 
-        // 首页优先
-        var first = new Image();
-        first.onload = function () {
+        // 首页优先（带重试 + 12s 超时，避免一直卡住）
+        loadImage(state.slides[0]).then(function () {
           front.src = state.slides[0];
           front.classList.add('show');
           state.index = 0;
@@ -524,9 +573,9 @@
           els.loadBar.style.width = (100 / state.total) + '%';
           els.loading.classList.add('hide');
           warmUp();
-        };
-        first.onerror = function () { fail('首张幻灯片加载失败，请检查 slides/ 目录。'); };
-        first.src = state.slides[0];
+        }).catch(function () {
+          fail('首页幻灯片加载超时：网络不稳或 github.io 访问受限，点下方按钮重试。');
+        });
 
         // 深链
         var h = parseInt((location.hash || '').replace('#', ''), 10);

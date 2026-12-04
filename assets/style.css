@@ -347,3 +347,10 @@ body.pen-mode .brand{opacity:.25}
   pointer-events:none;
 }
 .dbg[hidden]{display:none}
+
+.retry{
+  margin-top:16px;padding:9px 22px;border-radius:100px;
+  border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);
+  color:inherit;font:inherit;font-size:13px;letter-spacing:.06em;cursor:pointer;
+}
+.retry:hover{background:rgba(255,255,255,.14)}
