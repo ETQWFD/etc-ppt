@@ -24,6 +24,18 @@ tools/build.sh        etc.pptx → slides/*.png
 tools/placeholder.py  占位幻灯片生成
 ```
 
+## 重建：没有 PPT 也能出片
+
+如果原 PPT 已经损坏、只剩文字和照片，可以直接用内容稿生成整份演示：
+
+```bash
+python3 tools/make-deck.py content.json   # → slides/1..N.png
+```
+
+`content.json` 支持 7 种版式：`cover` 封面 / `section` 章节 / `bullets` 要点 /
+`split` 图文 / `image` 全屏图 / `quote` 大字 / `end` 结尾。
+配色、字体、页码、页脚全部自动排好，改文字即可换内容。
+
 ## 更新演示文稿
 
 ```bash

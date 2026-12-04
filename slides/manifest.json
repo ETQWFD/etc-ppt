@@ -1,13 +1,16 @@
 {
   "title": "etc",
-  "total": 3,
+  "total": 7,
   "width": 1920,
   "height": 1080,
-  "version": "start",
-  "generatedAt": "start",
+  "version": "deck-7",
   "slides": [
     "slides/1.png",
     "slides/2.png",
-    "slides/3.png"
+    "slides/3.png",
+    "slides/4.png",
+    "slides/5.png",
+    "slides/6.png",
+    "slides/7.png"
   ]
 }
