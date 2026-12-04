@@ -556,6 +556,12 @@
   }
 
   function boot() {
+    setTimeout(function () {
+      if (els.loading && els.loading.style.display !== 'none') {
+        els.loading.classList.add('hide');
+        els.loading.style.display = 'none';
+      }
+    }, 15000);
     fetch('slides/manifest.json', { cache: 'no-store' })
       .then(function (r) {
         if (!r.ok) throw new Error('manifest ' + r.status);
@@ -564,7 +570,7 @@
       .then(function (m) {
         if (!m.slides || !m.slides.length) throw new Error('no slides');
         var q = '?v=' + (m.version || '1');
-        state.slides = m.slides.map(function (s) { return s.indexOf('?') > -1 ? s : s + q; });
+        state.slides = m.slides.map(function (s) { return (s.indexOf('data:') === 0 || s.indexOf('?') > -1) ? s : s + q; });
         state.total = state.slides.length;
         state.title = m.title || 'etc';
         if (m.width && m.height) state.ratio = m.width / m.height;
@@ -587,7 +593,7 @@
           updateUI();
           els.loadBar.style.width = (100 / state.total) + '%';
           els.loading.classList.add('hide');
-          setTimeout(function () { els.loading.style.display = 'none'; }, 600);
+          els.loading.style.display = 'none';   // 立即移除，避免遮罩吃掉首批点击
           warmUp();
         }).catch(function () {
           fail('首页幻灯片加载超时：网络不稳或 github.io 访问受限，点下方按钮重试。');
