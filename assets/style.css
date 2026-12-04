@@ -327,6 +327,10 @@ body.pen-mode .brand{opacity:.25}
   background:rgba(28,29,33,.92);border:1px solid rgba(255,255,255,.12);
   color:rgba(255,255,255,.85);font-size:12px;letter-spacing:.04em;
   backdrop-filter:blur(10px);white-space:nowrap;
-  animation:rise .5s var(--ease) both;
+  animation:tipIn .45s var(--ease) both;
+}
+@keyframes tipIn{
+  from{opacity:0;transform:translateX(-50%) translateY(-8px)}
+  to{opacity:1;transform:translateX(-50%) translateY(0)}
 }
 .rotate-tip[hidden]{display:none}
