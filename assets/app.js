@@ -90,6 +90,7 @@
       }
       state.index = i;
       updateUI();
+      if (window.ETC_INK) window.ETC_INK.onSlide(i);
       try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
     };
     img.onerror = function () {
@@ -142,6 +143,7 @@
     idleTimer = setTimeout(hideControls, 2600);
   }
   function hideControls() {
+    if (document.body.classList.contains('pen-mode')) return;
     els.controls.classList.remove('show');
     els.progress.classList.remove('show');
     if (state.started && !state.ovOpen) document.body.classList.add('ui-idle');
@@ -237,16 +239,45 @@
     }
   }
 
+  /* ---------------- 竖屏 ---------------- */
+  function lockLandscape() {
+    try {
+      if (screen.orientation && screen.orientation.lock && isFull()) {
+        var r = screen.orientation.lock('landscape');
+        if (r && r.catch) r.catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  function checkOrientation() {
+    var tip = document.getElementById('rotateTip');
+    if (!tip) return;
+    var portrait = window.innerHeight > window.innerWidth && window.innerWidth < 820;
+    var dismissed = false;
+    try { dismissed = sessionStorage.getItem('etc-rotate-tip') === '1'; } catch (e) {}
+    if (portrait && !dismissed) {
+      tip.hidden = false;
+      clearTimeout(checkOrientation._t);
+      checkOrientation._t = setTimeout(function () { tip.hidden = true; }, 7000);
+    } else {
+      tip.hidden = true;
+    }
+  }
+
   /* ---------------- 开场 ---------------- */
   function start() {
     state.started = true;
     els.splash.classList.add('hide');
     if (!isFull()) toggleFull();
+    lockLandscape();
     showControls();
     els.stage.focus({ preventScroll: true });
     setTimeout(function () { bump(); }, 10);
   }
   els.splashBtn.addEventListener('click', function (e) { e.stopPropagation(); start(); });
+
+  // 供画笔层调用
+  window.__etcShowControls = showControls;
 
   /* ---------------- 交互：点击 / 滑动 ---------------- */
   var pt = null;
@@ -397,6 +428,7 @@
         els.splashSub.textContent = '网页演示 · 只读播放';
         els.splashMeta.textContent = '共 ' + state.total + ' 页 · ' + (m.width && m.height ? m.width + '×' + m.height : '');
         els.total.textContent = state.total;
+        if (window.ETC_INK && window.ETC_INK.setKey) window.ETC_INK.setKey(m.version || '1');
 
         // 首页优先
         var first = new Image();
@@ -432,6 +464,17 @@
         console.warn(err);
       });
   }
+
+  var rotateTip = document.getElementById('rotateTip');
+  if (rotateTip) {
+    rotateTip.addEventListener('click', function () {
+      rotateTip.hidden = true;
+      try { sessionStorage.setItem('etc-rotate-tip', '1'); } catch (e) {}
+    });
+  }
+  window.addEventListener('resize', checkOrientation);
+  window.addEventListener('orientationchange', function () { setTimeout(checkOrientation, 240); });
+  setTimeout(checkOrientation, 900);
 
   window.addEventListener('hashchange', function () {
     if (!state.ready) return;

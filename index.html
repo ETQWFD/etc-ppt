@@ -59,6 +59,9 @@
     </button>
   </div>
   <div class="ctrl-group right">
+    <button class="icon-btn" id="btnPen" title="画笔批注 (D)" aria-label="画笔批注">
+      <svg viewBox="0 0 24 24"><path d="M15.6 4.6l3.8 3.8M4 20l1.2-4.2L16 5a2 2 0 0 1 2.8 0l.2.2a2 2 0 0 1 0 2.8L8.2 18.8 4 20z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    </button>
     <button class="icon-btn" id="btnOverview" title="总览 (O)" aria-label="总览">
       <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
     </button>
@@ -73,6 +76,28 @@
   <div class="progress-fill" id="progressFill"></div>
 </div>
 
+<!-- 批注画布 -->
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<!-- 画笔工具条 -->
+<div class="penbar" id="penBar" hidden>
+  <div class="pen-colors" id="penColors">
+    <button class="swatch" data-color="#ff3b30" style="--c:#ff3b30" title="红色" aria-label="红色"></button>
+    <button class="swatch" data-color="#ffd60a" style="--c:#ffd60a" title="黄色" aria-label="黄色"></button>
+    <button class="swatch" data-color="#0a84ff" style="--c:#0a84ff" title="蓝色" aria-label="蓝色"></button>
+    <button class="swatch" data-color="#30d158" style="--c:#30d158" title="绿色" aria-label="绿色"></button>
+    <button class="swatch" data-color="#ffffff" style="--c:#ffffff" title="白色" aria-label="白色"></button>
+    <button class="swatch" data-color="#000000" style="--c:#000000" title="黑色" aria-label="黑色"></button>
+  </div>
+  <div class="pen-tools">
+    <button class="chip" id="penSize" title="切换粗细">中</button>
+    <button class="chip" id="penEraser" title="橡皮擦 (E)">橡皮</button>
+    <button class="chip" id="penUndo" title="撤销 (Ctrl+Z)">撤销</button>
+    <button class="chip" id="penClear" title="清空本页">清空</button>
+    <button class="chip chip-exit" id="penExit" title="退出画笔 (Esc)">退出</button>
+  </div>
+</div>
+
 <!-- 总览 -->
 <div class="overview" id="overview" hidden>
   <div class="ov-head">
@@ -84,9 +109,16 @@
   <div class="ov-grid" id="ovGrid"></div>
 </div>
 
+<!-- 竖屏提示 -->
+<div class="rotate-tip" id="rotateTip" hidden>
+  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M7 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M18 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+  <span>横过来看，幻灯片会满屏</span>
+</div>
+
 <!-- 提示 -->
 <div class="toast" id="toast"></div>
 
+<script src="assets/ink.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
