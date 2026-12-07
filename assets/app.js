@@ -26,6 +26,8 @@
     btnNext: $('#btnNext'),
     btnOverview: $('#btnOverview'),
     btnFull: $('#btnFull'),
+    btnSound: $('#btnSound'),
+    bgm: $('#bgm'),
     counter: $('#counter'),
     total: $('#total'),
     progress: $('#progress'),
@@ -116,6 +118,10 @@
   }
 
   function onShown(i) {
+    if (i === 0 && els.bgm && els.bgm.ended) {
+      try { els.bgm.currentTime = 0; } catch (e) {}
+      playAudio();
+    }
     if (window.ETC_INK) window.ETC_INK.onSlide(i);
     try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
   }
@@ -331,6 +337,49 @@
     }
   }
 
+
+  /* ---------------- 声音 ---------------- */
+  var soundOn = true;
+  try { soundOn = localStorage.getItem('etc-sound') !== '0'; } catch (e) {}
+
+  function paintSound() {
+    if (!els.btnSound) return;
+    var on = soundOn;
+    els.btnSound.setAttribute('aria-label', on ? '关闭声音' : '打开声音');
+    els.btnSound.title = on ? '关闭声音 (M)' : '打开声音 (M)';
+    els.btnSound.style.opacity = on ? '1' : '.42';
+    var icon = document.getElementById('soundIcon');
+    if (icon) {
+      icon.innerHTML = on
+        ? '<path d="M4 9.5h3L12 5.5v13L7 14.5H4z" fill="currentColor"/><path d="M15.5 8.8a4.4 4.4 0 0 1 0 6.4M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'
+        : '<path d="M4 9.5h3L12 5.5v13L7 14.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>';
+    }
+  }
+
+  function playAudio() {
+    if (!els.bgm || !soundOn) return;
+    var p = els.bgm.play();
+    if (p && p.catch) p.catch(function () {});   // 被浏览器拦截时静默等待下一次手势
+  }
+
+  function setSound(on) {
+    soundOn = !!on;
+    try { localStorage.setItem('etc-sound', soundOn ? '1' : '0'); } catch (e) {}
+    if (els.bgm) {
+      if (soundOn) { playAudio(); } else { els.bgm.pause(); }
+    }
+    paintSound();
+    toast(soundOn ? '声音已开启' : '声音已关闭', 1200);
+  }
+
+  if (els.btnSound) {
+    els.btnSound.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setSound(!soundOn);
+    });
+  }
+  paintSound();
+
   /* ---------------- 开场 ---------------- */
   function start() {
     state.started = true;
@@ -338,6 +387,7 @@
     if (!isFull()) toggleFull();
     lockLandscape();
     showControls();
+    playAudio();
     els.stage.focus({ preventScroll: true });
     setTimeout(function () { bump(); }, 10);
   }
@@ -363,6 +413,7 @@
       return;
     }
     if (Math.abs(dx) > 10 || Math.abs(dy) > 10 || dt > 700) return;
+    playAudio();
     // 与桌面版 PPT 一致：点一下＝下一页；只有最左侧窄带是回退
     var w = window.innerWidth;
     if (e.clientX < w * 0.12) prev(); else next();
@@ -421,12 +472,14 @@
         toggleFull(); e.preventDefault(); break;
       case 'o': case 'O': case 'g': case 'G':
         toggleOverview(); e.preventDefault(); break;
+      case 'm': case 'M':
+        setSound(!soundOn); e.preventDefault(); break;
       case 'Escape':
         if (state.ovOpen) closeOverview();
         else if (!state.started) start();
         break;
       case '?':
-        toast('← → 翻页 · F 全屏 · O 总览 · Home/End 首尾', 2600);
+        toast('← → 翻页 · F 全屏 · O 总览 · M 声音 · Home/End 首尾', 2600);
         break;
       default: return;
     }

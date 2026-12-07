@@ -1,16 +1,27 @@
 {
   "title": "七年级12班奔跑PPT",
-  "total": 7,
-  "width": 1920,
-  "height": 1080,
-  "version": "deck-7",
+  "total": 17,
+  "width": 1440,
+  "height": 808,
+  "version": "20261207195011",
+  "generatedAt": "20261207195011",
   "slides": [
-    "slides/1.png",
-    "slides/2.png",
-    "slides/3.png",
+    "slides/1.jpg",
+    "slides/2.jpg",
+    "slides/3.jpg",
     "slides/4.jpg",
     "slides/5.jpg",
-    "slides/6.png",
-    "slides/7.png"
+    "slides/6.jpg",
+    "slides/7.jpg",
+    "slides/8.jpg",
+    "slides/9.jpg",
+    "slides/10.jpg",
+    "slides/11.jpg",
+    "slides/12.jpg",
+    "slides/13.jpg",
+    "slides/14.jpg",
+    "slides/15.jpg",
+    "slides/16.jpg",
+    "slides/17.jpg"
   ]
 }

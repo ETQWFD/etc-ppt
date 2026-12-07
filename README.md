@@ -1,6 +1,6 @@
 # etc · 网页版 PPT 播放器
 
-极简全屏演示播放器，只读、不可编辑。左上角署名 **by etc|高俊**。
+七年级12班奔跑PPT · 极简全屏播放器，只读、不可编辑。左上角署名 **by etc|俊**。
 
 - 打开即全屏播放，深色留白舞台，幻灯片等比铺满
 - 键盘：`← →` / `空格` / `PageUp` `PageDown` 翻页，`Home` `End` 首尾，`F` 全屏，`O` 总览，`Esc` 退出
@@ -54,3 +54,15 @@ git add -A && git commit -m "update deck" && git push
 
 浏览器无法直接渲染 `.pptx`，因此站点在构建阶段把 PPT 渲染为逐页高清图，
 播放时是像素级还原的静态画面（动画/切换效果不保留）。站点本身不提供任何编辑入口。
+
+## 声音
+
+幻灯片自带的配音（源文件内嵌的 `media1.mp3`）已转成 `assets/audio.m4a`（AAC 64k 单声道）。
+点击「开始播放」或画面上任意位置后自动播放，右上角喇叭按钮或 `M` 键可开关，开关状态会记住。
+
+## 换一份 PPT
+
+```bash
+bash tools/build.sh /path/to/xxx.pptx      # 自动转图 + 生成 manifest
+```
+若新 PPT 内嵌音频，按 `tools/pack.py` 注释取出 `ppt/media/media1.mp3` 后转码到 `assets/audio.m4a`。

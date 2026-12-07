@@ -7,7 +7,7 @@
 <meta name="description" content="七年级12班奔跑PPT — by etc|俊">
 <title>七年级12班奔跑PPT</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090b'/%3E%3Ctext x='32' y='43' font-size='28' font-family='monospace' fill='%23fff' text-anchor='middle'%3Eet%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body>
 
@@ -43,13 +43,16 @@
       <span>全屏播放</span>
     </button>
     <div class="splash-meta" id="splashMeta">共 0 页</div>
-    <div class="splash-keys">← → 翻页 &nbsp;·&nbsp; F 全屏 &nbsp;·&nbsp; O 总览</div>
+    <div class="splash-keys">点击开始 · 自动播放声音 &nbsp;·&nbsp; ← → 翻页 &nbsp;·&nbsp; F 全屏</div>
   </div>
 </div>
 
 <!-- 控制条：右上工具组 + 底部翻页胶囊 -->
 <div class="controls" id="controls">
   <div class="ctrl-group tools">
+    <button class="icon-btn" id="btnSound" title="声音 (M)" aria-label="声音">
+      <svg viewBox="0 0 24 24" id="soundIcon"><path d="M4 9.5h3L12 5.5v13L7 14.5H4z" fill="currentColor"/><path d="M15.5 8.8a4.4 4.4 0 0 1 0 6.4M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
     <button class="icon-btn" id="btnPen" title="画笔批注 (D)" aria-label="画笔批注">
       <svg viewBox="0 0 24 24"><path d="M15.6 4.6l3.8 3.8M4 20l1.2-4.2L16 5a2 2 0 0 1 2.8 0l.2.2a2 2 0 0 1 0 2.8L8.2 18.8 4 20z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
     </button>
@@ -121,7 +124,9 @@
 <!-- 提示 -->
 <div class="toast" id="toast"></div>
 
-<script src="assets/ink.js?v=8"></script>
-<script src="assets/app.js?v=8"></script>
+<audio id="bgm" src="assets/audio.m4a" preload="auto" loop></audio>
+
+<script src="assets/ink.js?v=9"></script>
+<script src="assets/app.js?v=9"></script>
 </body>
 </html>

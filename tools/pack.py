@@ -29,6 +29,11 @@ html = re.sub(r'<script[^>]+app\.js[^>]*></script>',
               'JSON.stringify(window.__ETC_DECK),{status:200,headers:{"content-type":"application/json"}}));}'
               'return f.apply(this,arguments);};})();</script>\n<script>\n' + app + '\n</script>', html)
 
+audio = root / 'assets/audio.m4a'
+if audio.exists():
+    b64 = base64.b64encode(audio.read_bytes()).decode()
+    html = html.replace('src="assets/audio.m4a"', 'src="data:audio/mp4;base64,' + b64 + '"')
+
 out = root / 'dist/standalone.html'
 out.parent.mkdir(exist_ok=True)
 out.write_text(html, encoding='utf-8')

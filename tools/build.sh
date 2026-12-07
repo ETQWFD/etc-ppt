@@ -42,7 +42,7 @@ i=0
 for f in $(ls "$TMP/png"/*.png | sort -V); do
   i=$((i + 1))
   # 削掉渲染时多出的 1px 边缘（LibreOffice 偶发白边），q90 输出（体积小一半以上，加载更快）
-  convert "$f" -shave 0x1 -strip -quality 90 -interlace JPEG "$ROOT/slides/$i.jpg"
+  convert "$f" -shave 0x1 -strip -quality "${QUALITY:-86}" -interlace JPEG "$ROOT/slides/$i.jpg"
 done
 
 # 实际尺寸
