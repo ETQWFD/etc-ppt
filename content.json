@@ -1,60 +1,13 @@
 {
-  "title": "etc",
-  "theme": {
-    "bg": "#0B0C0F",
-    "fg": "#F5F6F8",
-    "muted": "#8A8F98",
-    "accent": "#C9A227"
-  },
+  "title": "七年级12班奔跑PPT",
+  "theme": {"bg": "#0B0C0F", "fg": "#F5F6F8", "muted": "#8A8F98", "accent": "#FFB020"},
   "slides": [
-    {
-      "layout": "cover",
-      "eyebrow": "2026 · 项目汇报",
-      "title": "项目整体进展",
-      "subtitle": "这一版是重建样张：版式、配色、字体都已就位，把标题和文字换成你的即可",
-      "meta": "by etc|高俊"
-    },
-    {
-      "layout": "section",
-      "index": "01",
-      "title": "项目概况",
-      "subtitle": "场地、规模与当前进度"
-    },
-    {
-      "layout": "bullets",
-      "kicker": "KEY POINTS",
-      "title": "三个关键结论",
-      "items": [
-        "外立面方案已定稿，玻璃与金属型材的节点全部封闭，可以进入施工图深化",
-        "总进度较原计划提前两周，主要得益于桩基阶段的工序穿插",
-        "成本仍在上限内，但幕墙单价比预算高 6%，需要在下一阶段压缩"
-      ]
-    },
-    {
-      "layout": "split",
-      "kicker": "SITE",
-      "title": "场地与体量",
-      "items": [
-        "用地面积 1.8 万㎡，容积率 3.2",
-        "主塔楼 128 米，裙房三层",
-        "塔楼偏置，把最好的朝向留给城市界面"
-      ],
-      "image": "content/a2.jpg"
-    },
-    {
-      "layout": "image",
-      "image": "content/a1.jpg",
-      "caption": "塔楼夜景 · 北侧城市界面"
-    },
-    {
-      "layout": "quote",
-      "text": "把复杂留给图纸，把简单留给现场。",
-      "by": "— 项目组共识"
-    },
-    {
-      "layout": "end",
-      "title": "谢谢",
-      "subtitle": "by etc|高俊 · 2026"
-    }
+    {"layout": "cover", "eyebrow": "七年级 · 12班", "title": "奔跑", "subtitle": "向着更远的地方，一直跑下去", "meta": "by etc|俊"},
+    {"layout": "section", "index": "01", "title": "为什么奔跑", "subtitle": "从一次早操到一场长跑"},
+    {"layout": "bullets", "kicker": "KEY POINTS", "title": "三个理由", "items": ["身体先跟上：每天二十分钟，把气喘匀，把背挺直", "节奏靠练出来：起步不抢、途中稳住、最后一百米再冲", "一起跑才跑得远：有人领跑，有人收尾，没有人被落下"]},
+    {"layout": "split", "kicker": "PLAN", "title": "我们的训练计划", "items": ["每周三次，每次 30 分钟", "热身 5 分钟，匀速跑 15 分钟", "最后两周加一次 800 米测试"], "image": "content/a1.jpg"},
+    {"layout": "image", "image": "content/a2.jpg", "caption": "清晨的跑道 · 12班"},
+    {"layout": "quote", "text": "跑得快不算赢，一直跑下去才算。", "by": "— 七年级12班"},
+    {"layout": "end", "title": "谢谢", "subtitle": "七年级12班 · 奔跑不止"}
   ]
 }
