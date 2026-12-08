@@ -2,7 +2,7 @@
   "title": "七年级12班奔跑PPT",
   "theme": {"bg": "#0B0C0F", "fg": "#F5F6F8", "muted": "#8A8F98", "accent": "#FFB020"},
   "slides": [
-    {"layout": "cover", "eyebrow": "七年级 · 12班", "title": "奔跑", "subtitle": "向着更远的地方，一直跑下去", "meta": "by etc|俊"},
+    {"layout": "cover", "eyebrow": "七年级 · 12班", "title": "奔跑", "subtitle": "向着更远的地方，一直跑下去", "meta": "七年级12班"},
     {"layout": "section", "index": "01", "title": "为什么奔跑", "subtitle": "从一次早操到一场长跑"},
     {"layout": "bullets", "kicker": "KEY POINTS", "title": "三个理由", "items": ["身体先跟上：每天二十分钟，把气喘匀，把背挺直", "节奏靠练出来：起步不抢、途中稳住、最后一百米再冲", "一起跑才跑得远：有人领跑，有人收尾，没有人被落下"]},
     {"layout": "split", "kicker": "PLAN", "title": "我们的训练计划", "items": ["每周三次，每次 30 分钟", "热身 5 分钟，匀速跑 15 分钟", "最后两周加一次 800 米测试"], "image": "content/a1.jpg"},

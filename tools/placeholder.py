@@ -44,7 +44,7 @@ def cover():
     mid(d, "P R E S E N T A T I O N", font(F_LIGHT, 26), 322, DIM)
     mid(d, "etc", font(F_BOLD, 210), 372, WHITE)
     d.line([(W / 2 - 42, 656), (W / 2 + 42, 656)], fill=(92, 96, 104), width=2)
-    mid(d, "by etc|高俊", font(F_LIGHT, 34), 702, GREY)
+    mid(d, "by etc", font(F_LIGHT, 34), 702, GREY)
     mid(d, "只读演示播放器 · 全屏 · 不可编辑", font(F_LIGHT, 24), 902, (60, 63, 70))
     return img
 

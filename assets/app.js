@@ -1,6 +1,5 @@
 /* ============================================================
    七年级12班奔跑PPT · 网页播放器  (只读播放，不可编辑)
-   by etc|俊
    ============================================================ */
 (function () {
   'use strict';
@@ -488,7 +487,7 @@
   /* ---------------- 品牌 ---------------- */
   els.brand.addEventListener('click', function (e) {
     e.preventDefault();
-    toast('by etc|俊 · 七年级12班奔跑PPT', 2000);
+    toast('七年级12班奔跑PPT', 2000);
   });
 
   /* ---------------- 诊断（?debug=1） ---------------- */
@@ -630,7 +629,7 @@
 
         document.title = state.title;
         els.splashTitle.textContent = state.title;
-        els.splashSub.textContent = 'by etc|俊';
+        els.splashSub.textContent = '七年级 · 12班';
         els.splashMeta.textContent = '共 ' + state.total + ' 页 · ' + (m.width && m.height ? m.width + '×' + m.height : '');
         els.total.textContent = state.total;
         if (window.ETC_INK && window.ETC_INK.setKey) window.ETC_INK.setKey(m.version || '1');
